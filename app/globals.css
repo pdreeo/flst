@@ -1,0 +1,257 @@
+/* ------------------------------------------------------------------
+   FLST — tokens
+   paper is the exact white of the covers, so white-ground artwork
+   dissolves into the page and reads as a loose object.
+------------------------------------------------------------------- */
+:root {
+  --paper: #ffffff;
+  --ink: #000000;
+  --graphite: #6b6b6b;
+  --night: #110e15;
+  --night-2: #1b1720;
+  --haze: #a8a0b2;
+  --neon: #fa0af1;
+
+  --fg: var(--ink);
+  --fg-2: var(--graphite);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --margin: clamp(16px, 2.4vw, 40px);
+  --gutter: clamp(12px, 1.5vw, 24px);
+  --nav-h: 64px;
+
+  --t-label: 12.5px;
+  --t-small: 14px;
+  --t-body: clamp(17px, 0.6vw + 12px, 20px);
+  --t-lead: clamp(24px, 2.2vw + 8px, 44px);
+  --t-title: clamp(40px, 5.4vw, 104px);
+  --t-display: clamp(64px, 11vw, 220px);
+
+  --tracking-tight: -0.045em;
+  --tracking-display: -0.055em;
+
+  color-scheme: light;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --nav-h: 56px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   reset
+------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--fg);
+  font-family: var(--font-mona), 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: var(--t-body);
+  line-height: 1.45;
+  font-variation-settings: 'wdth' 100;
+  font-kerning: normal;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd,
+ol,
+ul {
+  margin: 0;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+picture,
+svg,
+canvas,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  text-align: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--neon);
+  color: var(--ink);
+}
+
+/* lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* ------------------------------------------------------------------
+   focus — the neon period, never hidden
+------------------------------------------------------------------- */
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid var(--neon);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1000;
+  padding: 12px 16px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--t-small);
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible {
+  transform: none;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ------------------------------------------------------------------
+   shared type voices — width is the hierarchy
+------------------------------------------------------------------- */
+.label {
+  font-size: var(--t-label);
+  line-height: 1.3;
+  font-weight: 520;
+  font-variation-settings: 'wdth' 75;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.wordmark {
+  font-weight: 900;
+  font-variation-settings: 'wdth' 125;
+  letter-spacing: -0.02em;
+  line-height: 0.8;
+}
+
+.title {
+  font-weight: 650;
+  font-variation-settings: 'wdth' 100;
+  letter-spacing: var(--tracking-tight);
+  line-height: 0.9;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* the night ground: a fixed layer the featured section fades in */
+.night-ground {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--night);
+  opacity: 0;
+  pointer-events: none;
+}
+.night-ground::after {
+  /* the grain of the banner photograph, held still */
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+/* sections painted on the night ground */
+.is-night {
+  --fg: var(--paper);
+  --fg-2: var(--haze);
+  color: var(--fg);
+}
+
+/* ------------------------------------------------------------------
+   motion safety: if scripts never run, nothing stays hidden
+------------------------------------------------------------------- */
+@keyframes flst-failsafe {
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}

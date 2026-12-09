@@ -1,0 +1,211 @@
+.wrap {
+  position: relative;
+  padding: 0 var(--margin) clamp(64px, 12vh, 140px);
+}
+
+.head,
+.row {
+  display: grid;
+  grid-template-columns: 7ch minmax(0, 1fr) 12ch 7ch;
+  column-gap: var(--gutter);
+  align-items: baseline;
+}
+.head {
+  padding: 0 calc(7ch + var(--gutter)) 12px 0;
+  border-bottom: 1px solid var(--ink);
+  font-size: 12px;
+  font-weight: 520;
+  font-variation-settings: 'wdth' 75;
+  color: var(--graphite);
+}
+.hDur {
+  text-align: right;
+}
+
+.list {
+  position: relative;
+}
+
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7ch;
+  column-gap: var(--gutter);
+  /* the spotify link sits on the title's baseline, like the date and duration */
+  align-items: baseline;
+  border-bottom: 1px solid rgb(0 0 0 / 0.14);
+  transition: opacity 260ms ease;
+}
+
+.row {
+  padding: clamp(10px, 1.4vw, 18px) 0;
+  min-height: 56px;
+}
+
+.num {
+  color: var(--graphite);
+  font-size: 13px;
+}
+
+.thumb {
+  display: none;
+}
+
+.name {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 14px;
+  min-width: 0;
+}
+.titleText {
+  display: inline-block;
+  font-size: clamp(28px, 3.7vw, 68px);
+  line-height: 1;
+  font-weight: 650;
+  font-variation-settings: 'wdth' 100;
+  letter-spacing: var(--tracking-tight);
+  transform-origin: 0 50%;
+  transition:
+    font-variation-settings 420ms var(--ease-out),
+    transform 420ms var(--ease-out);
+}
+.feat {
+  color: var(--graphite);
+}
+
+.date,
+.dur {
+  font-size: 14px;
+}
+.dur {
+  text-align: right;
+}
+
+.out {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 560;
+  font-variation-settings: 'wdth' 75;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 12px) / 0% 1px no-repeat;
+  transition: background-size 300ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .list:has(.item:hover) .item:not(:hover) {
+    opacity: 0.22;
+  }
+  .item:hover .titleText {
+    font-variation-settings: 'wdth' 125;
+    transform: translateX(0.4em);
+  }
+  .out:hover {
+    background-size: 100% 1px;
+  }
+}
+
+/* cursor preview */
+.float {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  width: clamp(220px, 24vw, 420px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .float {
+    display: block;
+  }
+}
+.canvas,
+.fallback {
+  width: 100%;
+  height: 100%;
+}
+.fallback {
+  object-fit: cover;
+}
+
+/* touch: thumbnails replace the preview */
+@media (hover: none), (pointer: coarse), (max-width: 720px) {
+  .head {
+    display: none;
+  }
+  .item {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .row {
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    grid-template-areas:
+      'thumb name name'
+      'thumb date dur';
+    row-gap: 4px;
+    align-items: center;
+    padding: 14px 0;
+  }
+  .num {
+    display: none;
+  }
+  .thumb {
+    grid-area: thumb;
+    display: block;
+    width: 56px;
+    height: 56px;
+    align-self: center;
+  }
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .name {
+    grid-area: name;
+  }
+  .titleText {
+    font-size: clamp(22px, 6.4vw, 34px);
+  }
+  .date {
+    grid-area: date;
+    color: var(--graphite);
+    font-size: 13px;
+  }
+  .dur {
+    grid-area: dur;
+    color: var(--graphite);
+    font-size: 13px;
+  }
+  .out {
+    font-size: 12px;
+    padding-left: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .titleText {
+    transition: none;
+  }
+}
+
+/* old releases kept in the archive, out of the way */
+.item[data-hidden] {
+  margin-top: clamp(40px, 8vh, 96px);
+  border-top: 1px solid rgb(0 0 0 / 0.14);
+  opacity: 0.4;
+}
+.item[data-hidden] .titleText {
+  font-size: clamp(20px, 1.8vw, 30px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .list:has(.item:hover) .item[data-hidden]:hover {
+    opacity: 1;
+  }
+}

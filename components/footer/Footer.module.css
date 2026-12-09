@@ -1,0 +1,86 @@
+.footer {
+  position: relative;
+  z-index: 1;
+  padding: clamp(40px, 8vh, 96px) var(--margin) calc(var(--margin) + env(safe-area-inset-bottom));
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+}
+
+.mark {
+  /* the name returns, quieter: barely lit against the night */
+  font-size: calc((100vw - 2 * var(--margin)) / 2.646);
+  line-height: 0.8;
+  color: #1e1a24;
+  user-select: none;
+  margin-bottom: clamp(28px, 5vh, 56px);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: 28px;
+  align-items: end;
+  font-size: var(--t-small);
+}
+
+.sign {
+  grid-column: 1 / span 4;
+  display: grid;
+  gap: 4px;
+}
+.signLabel {
+  color: var(--fg-2);
+  font-size: 12px;
+  font-weight: 520;
+  font-variation-settings: 'wdth' 75;
+}
+.company {
+  font-size: 15px;
+  font-weight: 600;
+  font-variation-settings: 'wdth' 112;
+  letter-spacing: 0.02em;
+}
+
+.links {
+  grid-column: 5 / span 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+}
+.links a,
+.top {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.8em) / 0% 1px no-repeat;
+  transition: background-size 300ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .links a:hover,
+  .top:hover {
+    background-size: 100% 1px;
+  }
+}
+
+.legal {
+  grid-column: 10 / -1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 22px;
+  color: var(--fg-2);
+}
+.top {
+  color: var(--fg);
+}
+
+@media (max-width: 860px) {
+  .sign,
+  .links,
+  .legal {
+    grid-column: 1 / -1;
+  }
+  .legal {
+    justify-content: space-between;
+  }
+}

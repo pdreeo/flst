@@ -1,0 +1,195 @@
+.featured {
+  position: relative;
+  color: var(--ink);
+  --fg-2: var(--graphite);
+}
+
+.frame {
+  position: relative;
+  height: 100svh;
+  min-height: 620px;
+  overflow: clip;
+}
+
+.kicker {
+  position: absolute;
+  top: calc(var(--nav-h) + 6px);
+  left: var(--margin);
+  font-size: 13px;
+  color: var(--fg-2);
+}
+
+.artWrap {
+  position: absolute;
+  left: 19vw;
+  top: calc(var(--nav-h) + 5svh);
+  width: min(62svh, 40vw);
+  aspect-ratio: 1;
+}
+.glow {
+  position: absolute;
+  inset: -28%;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.05) 55%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+.art {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .art:hover .img {
+    transform: scale(1.02);
+  }
+}
+
+.title {
+  position: absolute;
+  left: calc(var(--margin) - 0.04em);
+  bottom: calc(var(--margin) - 0.12em);
+  z-index: 3;
+  margin: 0;
+  font-size: clamp(120px, 17vw, 340px);
+  line-height: 0.8;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 125;
+  letter-spacing: -0.05em;
+  color: #fff;
+  /* inverts as it crosses the lit cover */
+  mix-blend-mode: difference;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.side {
+  position: absolute;
+  right: var(--margin);
+  bottom: calc(var(--margin) + 7svh);
+  z-index: 4;
+  width: clamp(300px, 26vw, 420px);
+  display: grid;
+  gap: 18px;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gutter);
+  font-size: var(--t-small);
+}
+.meta dt {
+  color: var(--fg-2);
+  margin-bottom: 4px;
+}
+
+.player {
+  --lit: 0;
+  position: relative;
+  height: 152px;
+  border-radius: 12px;
+  background: #121212;
+  box-shadow:
+    0 0 0 calc(var(--lit) * 1.5px) var(--neon),
+    0 0 calc(var(--lit) * 48px) rgb(250 10 241 / calc(var(--lit) * 0.35));
+}
+.player iframe {
+  border: 0;
+  width: 100%;
+  height: 152px;
+  border-radius: 12px;
+}
+
+.link {
+  justify-self: start;
+  padding: 12px 0;
+  font-size: var(--t-small);
+  font-weight: 560;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 6px) / 100% 1px no-repeat;
+  transition: background-size 300ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    background-size: 0% 1px;
+    background-position: 100% calc(100% - 6px);
+  }
+}
+
+.cable {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  overflow: visible;
+}
+.wire,
+.shade {
+  fill: none;
+  stroke-linecap: round;
+}
+.shade {
+  stroke: rgb(0 0 0 / 0.18);
+  stroke-width: 9;
+}
+.wire {
+  stroke: #eeecdd;
+  stroke-width: 6;
+}
+.plug {
+  opacity: 0;
+}
+.plugBody rect {
+  fill: #eeecdd;
+}
+.plugBody .plugTip {
+  fill: #c9c6b4;
+}
+
+/* ---------------------------------------------------------------- narrow: stacked, nothing pinned */
+@media (max-width: 899px), (max-height: 619px) {
+  .frame {
+    height: auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: calc(var(--nav-h) + 24px) var(--margin) clamp(80px, 16vh, 140px);
+  }
+  .kicker,
+  .artWrap,
+  .title,
+  .side {
+    position: relative;
+    inset: auto;
+    transform: none;
+  }
+  .artWrap {
+    width: min(86vw, 560px);
+  }
+  .title {
+    font-size: clamp(88px, 25vw, 220px);
+    bottom: auto;
+    left: -0.04em;
+    margin-top: 12px;
+  }
+  .side {
+    width: 100%;
+    max-width: 520px;
+    bottom: auto;
+    right: auto;
+    margin-top: 56px;
+  }
+  /* the cable lands on the player, so it leads the column */
+  .player {
+    order: -1;
+  }
+}
