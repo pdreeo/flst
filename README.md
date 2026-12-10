@@ -18,6 +18,18 @@ node node_modules/next/dist/bin/next build    # gera /out, pronto para qualquer 
 Qualquer host estático serve a pasta `out/`. Defina `NEXT_PUBLIC_SITE_URL` com o domínio final
 (na Vercel o domínio de produção é detectado sozinho) para que og:image, sitemap e canonical apontem certo.
 
+### flst.com.br (Hostinger)
+
+O domínio principal é servido pela Hostinger (conta `u243463497`, `public_html` de flst.com.br).
+Para publicar: gere o build para a raiz do domínio, compacte `out/` (com o `.htaccess`) e faça o
+deploy do arquivo pela API da Hostinger ("deploy static site archive"):
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://flst.com.br node node_modules/next/dist/bin/next build
+```
+
+O GitHub Pages (https://pdreeo.github.io/flst/) continua sendo atualizado a cada push na `main`.
+
 ## adicionar um lançamento
 
 1. salve a capa original (2000×2000) em `assets-src/covers/<slug>.jpg`;
