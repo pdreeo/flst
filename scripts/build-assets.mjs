@@ -144,7 +144,7 @@ async function shareImages() {
 
   // touch icon: same drawing as app/icon.svg
   const icon = Buffer.from(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#000"/><rect x="6" y="6.5" width="6.2" height="19" fill="#fff"/><rect x="6" y="6.5" width="15" height="5.2" fill="#fff"/><rect x="6" y="14.4" width="12" height="4.6" fill="#fff"/><circle cx="24.2" cy="22.6" r="3" fill="#fa0af1"/></svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#fff"/><path fill="#000" d="M8.2 27V12.9C8.2 8.3 10.7 5.6 15.2 5.6H18.4V10.1H16C14.5 10.1 13.6 10.9 13.6 12.6V27Z"/><rect x="4.6" y="13.2" width="12.8" height="4.4" fill="#000"/><rect x="20.2" y="21.6" width="5.4" height="5.4" rx="0.5" fill="#000"/></svg>`,
   );
   await sharp(icon, { density: 600 }).resize(180, 180).png().toFile(path.join(root, 'app', 'apple-icon.png'));
   process.stdout.write('share images\n');
