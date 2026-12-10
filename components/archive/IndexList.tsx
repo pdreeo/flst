@@ -15,15 +15,28 @@ export function IndexList() {
   const fallbackRef = useRef<HTMLImageElement>(null);
   const { open } = useRelease();
 
-  // rows arrive in sequence when the view is switched on
+  // rows arrive in sequence the first time the index comes into view
   useEffect(() => {
-    const rows = listRef.current!.querySelectorAll('[data-row]');
+    const list = listRef.current!;
+    const rows = list.querySelectorAll('[data-row]');
     if (prefersReducedMotion()) return;
-    gsap.fromTo(
+    const tween = gsap.fromTo(
       rows,
       { yPercent: 60, opacity: 0 },
-      { yPercent: 0, opacity: 1, duration: 0.6, stagger: { amount: 0.28, ease: 'power2.out' }, clearProps: 'transform,opacity' },
+      {
+        yPercent: 0,
+        opacity: 1,
+        duration: 0.7,
+        stagger: { amount: 0.4, ease: 'power2.out' },
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: list, start: 'top 85%', once: true },
+      },
     );
+    return () => {
+      tween.scrollTrigger?.kill();
+      tween.kill();
+      gsap.set(rows, { clearProps: 'transform,opacity' });
+    };
   }, []);
 
   // cover follows the pointer, distorted by its speed
@@ -129,7 +142,7 @@ export function IndexList() {
                   <Cover slug={r.slug} alt="" sizes="56px" />
                 </span>
                 <span className={s.name}>
-                  <span className={s.titleText}>{r.title}</span>
+                  <span className={`worn ${s.titleText}`}>{r.title}</span>
                   {feat && <span className={`label ${s.feat}`}>com {feat}</span>}
                 </span>
                 <time className={`num ${s.date}`} dateTime={r.date}>

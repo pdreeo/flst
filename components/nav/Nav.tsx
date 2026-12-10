@@ -7,8 +7,8 @@ import { useMotion } from '@/components/motion/MotionProvider';
 import s from './Nav.module.css';
 
 const LINKS = [
-  { href: '#arquivo', label: 'arquivo' },
   { href: '#destaque', label: LATEST.title, fresh: true },
+  { href: '#arquivo', label: 'arquivo' },
   { href: '#sobre', label: 'sobre' },
   { href: '#ouvir', label: 'ouvir' },
 ];
@@ -70,8 +70,8 @@ export function Nav() {
     <>
       <header className={s.nav}>
         <a href="#inicio" className={s.logo} id="nav-logo" onClick={(e) => go(e, '#inicio')} aria-label="FLST, voltar ao início">
-          <span className="wordmark" aria-hidden="true">
-            FLST
+          <span className="wordmark worn" aria-hidden="true">
+            flst.
           </span>
         </a>
         <nav aria-label="principal" className={s.links}>
@@ -79,8 +79,16 @@ export function Nav() {
             {LINKS.map((l) => (
               <li key={l.href}>
                 <a href={l.href} onClick={(e) => go(e, l.href)} className={s.link}>
-                  {l.label}
-                  {l.fresh && <span className={s.fresh} aria-label="novo" />}
+                  <span className={s.paren} aria-hidden="true">
+                    (
+                  </span>
+                  <span className={s.word}>
+                    {l.label}
+                    {l.fresh && <span className={s.fresh} aria-label="novo" />}
+                  </span>
+                  <span className={s.paren} aria-hidden="true">
+                    )
+                  </span>
                 </a>
               </li>
             ))}
@@ -94,7 +102,7 @@ export function Nav() {
           aria-controls="menu"
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? 'fechar' : 'menu'}
+          {open ? '(fechar)' : '(menu)'}
         </button>
       </header>
 

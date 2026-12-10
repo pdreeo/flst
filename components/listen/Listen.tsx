@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { ARTIST } from '@/lib/releases';
+import { pad2 } from '@/lib/format';
 import { SlideToListen } from './SlideToListen';
 import s from './Listen.module.css';
 
@@ -38,17 +39,31 @@ export function Listen() {
     : '';
 
   return (
-    <section id="ouvir" className={`is-night ${s.listen}`} aria-labelledby="ouvir-title">
-      <h2 id="ouvir-title" className={`title ${s.h2}`}>
-        ouvir.
-      </h2>
+    <section id="ouvir" className={s.listen} aria-labelledby="ouvir-title">
+      <div className={s.side}>
+        <h2 id="ouvir-title" className={`title worn ${s.h2}`}>
+          ouvir.
+        </h2>
+        <ul className={s.platforms} aria-label="FLST nas plataformas">
+          {PLATFORMS.map((p, i) => (
+            <li key={p.label}>
+              <a href={p.href} target="_blank" rel="noopener noreferrer" className={s.platform} data-cursor={p.note ?? 'abrir'}>
+                <span className={`num ${s.pIndex}`}>({pad2(i + 1)})</span>
+                <span className={`worn ${s.pName}`}>{p.label}</span>
+                {p.note && <span className={s.pNote}>{p.note}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
 
-      <div className={s.lock}>
+      {/* a lock screen, as on the cover of saudade. — an object on the page, showing the visitor's own time */}
+      <div className={`grain ${s.lock}`}>
         <p className={s.clock} aria-hidden="true">
           <span className={`num ${s.time}`} data-ready={now ? '' : undefined}>
             {time}
           </span>
-          <span className={s.date}>{date || ' '}</span>
+          <span className={s.date}>{date || '\u00a0'}</span>
         </p>
 
         <div className={s.widget}>
@@ -61,16 +76,6 @@ export function Listen() {
             allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
           />
         </div>
-
-        <ul className={s.platforms} aria-label="FLST nas plataformas">
-          {PLATFORMS.map((p) => (
-            <li key={p.label}>
-              <a href={p.href} target="_blank" rel="noopener noreferrer" className={s.platform} data-cursor={p.note ?? 'abrir'}>
-                {p.label}
-              </a>
-            </li>
-          ))}
-        </ul>
 
         <SlideToListen href={ARTIST.spotify} label="deslize para ouvir no spotify" />
       </div>

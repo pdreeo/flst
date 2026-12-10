@@ -45,3 +45,6 @@ export function finePointer() {
 }
 
 export { gsap, ScrollTrigger, SplitText };
+
+// register as soon as the module loads in the browser, before any component effect runs
+if (typeof window !== 'undefined') registerGsap();

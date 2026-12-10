@@ -10,8 +10,7 @@
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gutter);
   align-items: center;
-  color: #fff;
-  mix-blend-mode: difference;
+  color: var(--ink);
   pointer-events: none;
   transition: opacity 700ms ease 200ms;
 }
@@ -59,17 +58,32 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
   min-height: 44px;
   font-size: 15px;
   font-weight: 540;
   letter-spacing: -0.01em;
-  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.75em) / 0% 1px no-repeat;
-  transition: background-size 300ms var(--ease-out);
 }
+.paren {
+  color: var(--ash);
+  transition: transform 420ms var(--ease-out);
+}
+.word {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 1px;
+  transition: font-variation-settings 420ms var(--ease-out);
+}
+/* the brackets open around the word, as if making room for it */
 @media (hover: hover) and (pointer: fine) {
-  .link:hover {
-    background-size: 100% 1px;
+  .link:hover .paren:first-child {
+    transform: translateX(-5px);
+  }
+  .link:hover .paren:last-child {
+    transform: translateX(5px);
+  }
+  .link:hover .word {
+    font-variation-settings: 'wdth' 118;
   }
 }
 
@@ -77,12 +91,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  /* difference blend turns this into the neon on white and keeps it lit at night */
-  background: #05f50e;
-}
-:global(html.is-night) .fresh {
-  /* |#ff18ff − night| under difference ≈ the same neon */
-  background: #ff18ff;
+  background: var(--neon);
 }
 
 .toggle {

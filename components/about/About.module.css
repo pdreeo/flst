@@ -14,8 +14,11 @@
   margin-bottom: clamp(32px, 6vh, 64px);
 }
 .h2 {
-  font-size: clamp(48px, 6vw, 108px);
-  line-height: 0.8;
+  font-size: clamp(64px, 11vw, 200px);
+  line-height: 0.78;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  margin-left: -0.04em;
 }
 .avatar {
   width: clamp(72px, 7vw, 120px);
@@ -55,13 +58,15 @@
   margin: clamp(64px, 12vh, 140px) calc(var(--margin) * -1) 0;
   aspect-ratio: 1493 / 640;
   overflow: hidden;
-  background: #2a2f22;
+  background: var(--fog);
 }
 .bandImg {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transform-origin: 50% 60%;
+  /* an old print of the profile photo: a little underexposed, colour gone soft */
+  filter: saturate(0.7) contrast(0.93) brightness(1.03) sepia(0.08);
 }
 
 .facts {
@@ -71,7 +76,7 @@
   gap: 32px var(--gutter);
   margin-top: clamp(40px, 7vh, 80px);
   padding-top: 20px;
-  border-top: 1px solid rgb(255 255 255 / 0.14);
+  border-top: 1px solid var(--dust);
   font-size: var(--t-small);
 }
 .facts dt {

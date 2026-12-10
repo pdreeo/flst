@@ -2,14 +2,18 @@
   position: relative;
   z-index: 1;
   padding: clamp(40px, 8vh, 96px) var(--margin) calc(var(--margin) + env(safe-area-inset-bottom));
-  border-top: 1px solid rgb(255 255 255 / 0.12);
+  border-top: 1px solid var(--dust);
 }
 
 .mark {
-  /* the name returns, quieter: barely lit against the night */
-  font-size: calc((100vw - 2 * var(--margin)) / 2.646);
-  line-height: 0.8;
-  color: #1e1a24;
+  /* the name comes back as a faint impression on the paper */
+  font-size: clamp(120px, 30vw, 560px);
+  line-height: 0.78;
+  font-weight: 900;
+  font-variation-settings: 'wdth' 125;
+  letter-spacing: -0.05em;
+  margin-left: -0.04em;
+  color: var(--fog);
   user-select: none;
   margin-bottom: clamp(28px, 5vh, 56px);
 }

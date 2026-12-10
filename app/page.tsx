@@ -2,7 +2,7 @@ import { MotionProvider } from '@/components/motion/MotionProvider';
 import { Cursor } from '@/components/motion/Cursor';
 import { ReleaseProvider } from '@/components/release/ReleaseProvider';
 import { Nav } from '@/components/nav/Nav';
-import { Hero } from '@/components/hero/Hero';
+import { Masthead } from '@/components/masthead/Masthead';
 import { Archive } from '@/components/archive/Archive';
 import { Featured } from '@/components/featured/Featured';
 import { About } from '@/components/about/About';
@@ -18,11 +18,9 @@ export default function Home() {
         </a>
         <Nav />
         <main id="conteudo">
-          {/* inside main so blend modes in the sections can see the night */}
-          <div className="night-ground" id="night-ground" aria-hidden="true" />
-          <Hero />
-          <Archive />
+          <Masthead />
           <Featured />
+          <Archive />
           <About />
           <Listen />
         </main>

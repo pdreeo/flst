@@ -79,3 +79,25 @@ bloqueio (é a citação de uma interface centralizada).
 3. o movimento responde a algo (cursor, rolagem, clique) ou conta a passagem dia → noite.
 4. um só momento ousado por seção. o resto quieto.
 5. capas nunca são editadas: o branco da página é o branco delas.
+
+
+---
+
+## v2 — branco + pretos desbotados (dez/2026)
+
+pedido do artista: manter o fundo branco e a abertura, tirar o passeio por data, explorar uma
+composição mais autoral e uma paleta de pretos desbotados.
+
+- **pretos desbotados, nunca #000.** `--ink #1e1d1b` (carvão), `--ink-2 #2c2b28` (grafite),
+  `--soot #474540`, `--ash #73706a` (texto secundário), `--dust #bcb8b0` (fios), `--fog #efede8`
+  (impressão fantasma). a tipografia grande usa `.worn`: uma máscara de tinta gasta gerada em
+  `scripts/build-assets.mjs`. superfícies carvão levam `.grain`.
+- **primeira tela: o nome + a fita.** "flst." enorme, as letras se alargam onde o cursor passa
+  (eixo wdth). embaixo, todas as capas como lombadas de disco numa prateleira; a que está sob o cursor
+  abre inteira no lugar, com a legenda acima. no celular, a fita vira carrossel com snap.
+- **sem modo noite.** o destaque do mood. continua com o fio, agora sobre o branco: sem o quadrado
+  da capa, o fio parece sair da foto e plugar no player.
+- **arquivo = índice.** títulos grandes gastos, a capa derrete sob o cursor (webgl).
+- **ouvir.** a tela de bloqueio vira um objeto carvão com granulação sobre o branco; plataformas em
+  lista grande ao lado.
+- rótulos entre parênteses — (mood.) (arquivo) (16) — são o sistema de navegação.

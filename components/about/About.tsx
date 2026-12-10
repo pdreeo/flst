@@ -58,9 +58,9 @@ export function About() {
   }, [stage]);
 
   return (
-    <section ref={rootRef} id="sobre" className={`is-night ${s.about}`} aria-labelledby="sobre-title">
+    <section ref={rootRef} id="sobre" className={s.about} aria-labelledby="sobre-title">
       <div className={s.top}>
-        <h2 id="sobre-title" className={`title ${s.h2}`}>
+        <h2 id="sobre-title" className={`title worn ${s.h2}`}>
           sobre.
         </h2>
         <Picture
@@ -75,7 +75,7 @@ export function About() {
         />
       </div>
 
-      <p ref={statementRef} className={s.statement}>
+      <p ref={statementRef} className={`worn ${s.statement}`}>
         {ARTIST.bio}
       </p>
 
@@ -90,7 +90,7 @@ export function About() {
         </p>
       </div>
 
-      <div ref={bandRef} className={s.band}>
+      <div ref={bandRef} className={`grain ${s.band}`}>
         <Picture
           base="/media/artist/banner"
           widths={[800, 1493]}
