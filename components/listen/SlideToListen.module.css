@@ -10,6 +10,14 @@
   align-items: center;
   touch-action: pan-y;
   user-select: none;
+  -webkit-user-drag: none;
+  cursor: pointer;
+  transition: box-shadow 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .track:hover {
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.32);
+  }
 }
 
 .knob {
@@ -31,7 +39,7 @@
   cursor: grabbing;
 }
 @media (hover: hover) and (pointer: fine) {
-  .knob:hover {
+  .track:hover .knob {
     box-shadow: 0 0 0 4px rgb(250 10 241 / 0.45);
   }
 }
