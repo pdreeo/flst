@@ -106,21 +106,21 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 60px;
-  padding: 0 40px;
+  min-height: 64px;
+  padding: 0 48px;
   border-radius: 999px;
   background: var(--paper);
   color: var(--ink);
   font-size: 17px;
   font-weight: 600;
   letter-spacing: -0.01em;
+  cursor: pointer;
   transition:
-    transform 160ms var(--ease-out),
     background-color 200ms ease,
     color 200ms ease;
 }
 .cta:active {
-  transform: scale(0.97);
+  background: #e6e4de;
 }
 @media (hover: hover) and (pointer: fine) {
   .cta:hover {

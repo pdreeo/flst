@@ -71,7 +71,7 @@ export function Listen() {
           ))}
         </ul>
 
-        <a className={s.cta} href={ARTIST.spotify} target="_blank" rel="noopener noreferrer" data-cursor="spotify">
+        <a className={s.cta} href={ARTIST.spotify} data-cursor="spotify">
           ouvir no spotify
         </a>
       </div>
