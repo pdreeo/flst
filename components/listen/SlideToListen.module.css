@@ -70,8 +70,6 @@
   -webkit-text-fill-color: transparent;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .text {
-    -webkit-text-fill-color: rgb(255 255 255 / 0.75);
-  }
+:global(html[data-motion='reduced']) .text {
+  -webkit-text-fill-color: rgb(255 255 255 / 0.75);
 }

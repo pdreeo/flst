@@ -11,8 +11,8 @@
 }
 
 .dot {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--neon);
 }
@@ -36,8 +36,5 @@
   .tag {
     display: block;
   }
-  :global(html.has-cursor),
-  :global(html.has-cursor *) {
-    cursor: none !important;
-  }
+
 }

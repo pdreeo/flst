@@ -30,10 +30,11 @@ export function Cursor() {
 
     gsap.set(dot, { xPercent: -50, yPercent: -50, x: -100, y: -100 });
     gsap.set(tag, { x: -100, y: -100 });
-    const dx = gsap.quickTo(dot, 'x', { duration: reduce ? 0 : 0.12, ease: 'power3.out' });
-    const dy = gsap.quickTo(dot, 'y', { duration: reduce ? 0 : 0.12, ease: 'power3.out' });
-    const tx = gsap.quickTo(tag, 'x', { duration: reduce ? 0 : 0.32, ease: 'power3.out' });
-    const ty = gsap.quickTo(tag, 'y', { duration: reduce ? 0 : 0.32, ease: 'power3.out' });
+    // the system pointer stays; the neon period trails it with a soft glide
+    const dx = gsap.quickTo(dot, 'x', { duration: reduce ? 0 : 0.38, ease: 'power3.out' });
+    const dy = gsap.quickTo(dot, 'y', { duration: reduce ? 0 : 0.38, ease: 'power3.out' });
+    const tx = gsap.quickTo(tag, 'x', { duration: reduce ? 0 : 0.45, ease: 'power3.out' });
+    const ty = gsap.quickTo(tag, 'y', { duration: reduce ? 0 : 0.45, ease: 'power3.out' });
 
     let visible = false;
     let label: string | null = null;
@@ -72,8 +73,8 @@ export function Cursor() {
       const my = e.clientY;
       dx(mx);
       dy(my);
-      tx(mx + 14);
-      ty(my + 14);
+      tx(mx + 18);
+      ty(my + 20);
       show(true);
       if (magnet && !reduce) {
         const r = magnet.getBoundingClientRect();

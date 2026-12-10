@@ -42,7 +42,8 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
   // smooth scrolling only for wheel/trackpad; touch keeps native momentum
   useEffect(() => {
     if (prefersReducedMotion() || !finePointer()) return;
-    const lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 1, smoothWheel: true, syncTouch: false });
+    // a softer glide: lower lerp = longer, smoother deceleration after each wheel tick
+    const lenis = new Lenis({ lerp: 0.075, wheelMultiplier: 0.9, smoothWheel: true, syncTouch: false });
     lenisRef.current = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     const raf = (time: number) => lenis.raf(time * 1000);

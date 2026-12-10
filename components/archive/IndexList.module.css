@@ -189,10 +189,9 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .titleText {
-    transition: none;
-  }
+/* calm version (?motion=reduced) */
+:global(html[data-motion='reduced']) .titleText {
+  transition: none;
 }
 
 /* old releases kept in the archive, out of the way */

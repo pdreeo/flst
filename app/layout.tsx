@@ -52,8 +52,8 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
 };
 
-/** runs before first paint: decides whether the opening plays (once per session, never with reduced motion or a deep link) */
-const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var q=location.search;if(/[?&]motion=full/.test(q))d.dataset.motion='full';if(/[?&]intro=1/.test(q))sessionStorage.removeItem('flst:intro');var rm=d.dataset.motion!=='full'&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm&&!location.hash&&!sessionStorage.getItem('flst:intro')){d.classList.add('intro')}}catch(e){}})();`;
+/** runs before first paint: decides whether the opening plays (once per session; not on a deep link or with ?motion=reduced) */
+const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var q=location.search;if(/[?&]motion=reduced/.test(q))d.dataset.motion='reduced';if(/[?&]intro=1/.test(q))sessionStorage.removeItem('flst:intro');if(d.dataset.motion!=='reduced'&&!location.hash&&!sessionStorage.getItem('flst:intro')){d.classList.add('intro')}}catch(e){}})();`;
 
 const jsonLd = {
   '@context': 'https://schema.org',

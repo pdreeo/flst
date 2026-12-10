@@ -231,8 +231,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .objButton {
-    transition: none;
-  }
+:global(html[data-motion='reduced']) .objButton {
+  transition: none;
 }

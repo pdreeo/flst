@@ -34,9 +34,10 @@ export function registerGsap() {
 
 export function prefersReducedMotion() {
   if (typeof window === 'undefined') return false;
-  // ?motion=full forces the complete choreography (for reviewing on machines with reduced motion on)
-  if (document.documentElement.dataset.motion === 'full') return false;
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // The full choreography plays by default: Windows' "animation effects" switch also turns on
+  // prefers-reduced-motion, which hid the opening and the smooth scroll from most PC visitors.
+  // ?motion=reduced gives the calm version (static layout, no opening, native scroll).
+  return document.documentElement.dataset.motion === 'reduced';
 }
 
 export function finePointer() {
