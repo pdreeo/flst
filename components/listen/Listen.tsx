@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { ARTIST } from '@/lib/releases';
-import { SlideToListen } from './SlideToListen';
 import s from './Listen.module.css';
 
 const PLATFORMS = [
@@ -72,7 +71,9 @@ export function Listen() {
           ))}
         </ul>
 
-        <SlideToListen href={ARTIST.spotify} label="deslize para ouvir no spotify" />
+        <a className={s.cta} href={ARTIST.spotify} target="_blank" rel="noopener noreferrer" data-cursor="spotify">
+          ouvir no spotify
+        </a>
       </div>
     </section>
   );
