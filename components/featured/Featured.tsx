@@ -31,6 +31,7 @@ export function Featured() {
     if (stage === 'boot') return;
     const root = rootRef.current!;
     const frame = frameRef.current!;
+    const night = document.getElementById('night-ground');
     const reduce = prefersReducedMotion();
     const mm = gsap.matchMedia();
 
@@ -88,10 +89,16 @@ export function Featured() {
               onRefresh: () => {
                 len = layoutCable();
               },
+              onUpdate: (self) => {
+                document.documentElement.classList.toggle('is-night', self.progress > 0.3);
+              },
+              onLeaveBack: () => document.documentElement.classList.remove('is-night'),
             },
           });
-          // the name is printed first, then the cable runs from the plug to the player
-          tl.fromTo(`.${s.title}`, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.3, ease: 'power2.inOut' }, 0);
+          // lights out
+          tl.fromTo(night, { opacity: 0 }, { opacity: 1, duration: 0.35 }, 0);
+          tl.fromTo(root, { color: '#000000', '--fg-2': '#6b6b6b' }, { color: '#ffffff', '--fg-2': '#a8a0b2', duration: 0.35 }, 0);
+          tl.fromTo(`.${s.glow}`, { opacity: 0 }, { opacity: 1, duration: 0.35 }, 0.05);
           // the cable runs to the player
           tl.fromTo(
             [cableRef.current, shadeRef.current],
@@ -118,15 +125,17 @@ export function Featured() {
       ro.disconnect();
       mm.revert();
       ctx.revert();
+      document.documentElement.classList.remove('is-night');
     };
   }, [stage]);
 
   return (
     <section ref={rootRef} id="destaque" className={s.featured} aria-labelledby="destaque-title">
       <div ref={frameRef} className={s.frame}>
-        <p className={`label ${s.kicker}`}>(último lançamento)</p>
+        <p className={`label ${s.kicker}`}>último lançamento</p>
 
         <div className={s.artWrap}>
+          <div className={s.glow} aria-hidden="true" />
           <button
             ref={artRef}
             type="button"
@@ -145,7 +154,7 @@ export function Featured() {
           </button>
         </div>
 
-        <h2 id="destaque-title" className={`worn ${s.title}`}>
+        <h2 id="destaque-title" className={s.title}>
           {r.title}
         </h2>
 

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Mona_Sans } from 'next/font/google';
 import { ARTIST, LATEST, RELEASES, CHRONOLOGY, spotifyAlbumUrl } from '@/lib/releases';
-import { SITE_URL, asset } from '@/lib/site';
+import { SITE_URL } from '@/lib/site';
 import './globals.css';
 
 const mona = Mona_Sans({
@@ -76,17 +76,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="pt-BR"
-      className={mona.variable}
-      suppressHydrationWarning
-      style={
-        {
-          '--tex-ink': `url(${asset('/media/texture/ink-mask.png')})`,
-          '--tex-grain': `url(${asset('/media/texture/grain.png')})`,
-        } as React.CSSProperties
-      }
-    >
+    <html lang="pt-BR" className={mona.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

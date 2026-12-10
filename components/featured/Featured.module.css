@@ -1,6 +1,7 @@
 .featured {
   position: relative;
   color: var(--ink);
+  --fg-2: var(--graphite);
 }
 
 .frame {
@@ -24,6 +25,13 @@
   top: calc(var(--nav-h) + 5svh);
   width: min(62svh, 40vw);
   aspect-ratio: 1;
+}
+.glow {
+  position: absolute;
+  inset: -28%;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.05) 55%, transparent);
+  opacity: 0;
+  pointer-events: none;
 }
 .art {
   position: relative;
@@ -54,9 +62,9 @@
   font-weight: 800;
   font-variation-settings: 'wdth' 125;
   letter-spacing: -0.05em;
-  color: var(--ink);
-  /* ink on paper: where the name crosses the cover, the cover shows through it */
-  mix-blend-mode: multiply;
+  color: #fff;
+  /* inverts as it crosses the lit cover */
+  mix-blend-mode: difference;
   pointer-events: none;
   white-space: nowrap;
 }
@@ -129,23 +137,21 @@
   stroke-linecap: round;
 }
 .shade {
-  stroke: #9a968e;
-  stroke-width: 8;
+  stroke: rgb(0 0 0 / 0.18);
+  stroke-width: 9;
 }
 .wire {
-  stroke: #f1efe6;
-  stroke-width: 5.5;
+  stroke: #eeecdd;
+  stroke-width: 6;
 }
 .plug {
   opacity: 0;
 }
 .plugBody rect {
-  fill: #f1efe6;
-  stroke: #9a968e;
-  stroke-width: 1.2;
+  fill: #eeecdd;
 }
 .plugBody .plugTip {
-  fill: #c9c6b9;
+  fill: #c9c6b4;
 }
 
 /* ---------------------------------------------------------------- narrow: stacked, nothing pinned */

@@ -8,9 +8,9 @@ export function Footer() {
   const { scrollTo } = useMotion();
   const year = LATEST.date.slice(0, 4);
   return (
-    <footer className={s.footer}>
-      <p className={`worn ${s.mark}`} aria-hidden="true">
-        flst.
+    <footer className={`is-night ${s.footer}`}>
+      <p className={`wordmark ${s.mark}`} aria-hidden="true">
+        FLST
       </p>
 
       <div className={s.row}>

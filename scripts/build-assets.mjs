@@ -150,48 +150,4 @@ async function shareImages() {
   process.stdout.write('share images\n');
 }
 
-// ------------------------------------------------------------------ worn-print textures
-// ink-mask: an alpha mask for type — mostly solid, with the specks and thin patches of an old print.
-// grain: light specks to lay over charcoal surfaces.
-async function textures() {
-  const dest = path.join(out, 'texture');
-  await mkdir(dest, { recursive: true });
-  const N = 320;
-  let seed = 7;
-  const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-  // low-frequency field so the wear clusters instead of looking like digital noise
-  const cells = 10;
-  const field = Array.from({ length: (cells + 1) * (cells + 1) }, rand);
-  const smooth = (x, y) => {
-    const gx = (x / N) * cells, gy = (y / N) * cells;
-    const x0 = Math.floor(gx), y0 = Math.floor(gy), fx = gx - x0, fy = gy - y0;
-    const at = (i, j) => field[((j % cells) * (cells + 1)) + (i % cells)];
-    const a = at(x0, y0), b = at(x0 + 1, y0), c = at(x0, y0 + 1), d = at(x0 + 1, y0 + 1);
-    const sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
-    return a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy;
-  };
-  const mask = Buffer.alloc(N * N * 4);
-  const grain = Buffer.alloc(N * N * 4);
-  for (let y = 0; y < N; y++) {
-    for (let x = 0; x < N; x++) {
-      const i = (y * N + x) * 4;
-      // wear concentrates in a few patches; most of the ink is solid
-      const wear = Math.pow(smooth(x, y), 4);
-      const r = rand();
-      let alpha = 255;
-      if (r < 0.015 + wear * 0.22) alpha = 185 + Math.floor(rand() * 50); // thin ink
-      if (r < 0.002 + wear * 0.05) alpha = 60 + Math.floor(rand() * 80); // paper showing through
-      mask[i] = mask[i + 1] = mask[i + 2] = 0;
-      mask[i + 3] = alpha;
-      const g = rand();
-      grain[i] = grain[i + 1] = grain[i + 2] = 255;
-      grain[i + 3] = g > 0.86 ? Math.floor((g - 0.86) * 260) : 0;
-    }
-  }
-  await sharp(mask, { raw: { width: N, height: N, channels: 4 } }).png({ compressionLevel: 9 }).toFile(path.join(dest, 'ink-mask.png'));
-  await sharp(grain, { raw: { width: N, height: N, channels: 4 } }).png({ compressionLevel: 9 }).toFile(path.join(dest, 'grain.png'));
-  process.stdout.write('textures\n');
-}
-
-await textures();
 await shareImages();

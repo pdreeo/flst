@@ -4,21 +4,16 @@
    dissolves into the page and reads as a loose object.
 ------------------------------------------------------------------- */
 :root {
-  /* paper is the exact white of the covers, so white-ground artwork
-     dissolves into the page and reads as a loose object */
   --paper: #ffffff;
-  /* faded blacks: never #000 — charcoal, graphite, soot, as on an old print */
-  --ink: #1e1d1b;
-  --ink-2: #2c2b28;
-  --soot: #474540;
-  --ash: #73706a;
-  --dust: #bcb8b0;
-  --fog: #efede8;
+  --ink: #000000;
+  --graphite: #6b6b6b;
+  --night: #110e15;
+  --night-2: #1b1720;
+  --haze: #a8a0b2;
   --neon: #fa0af1;
 
   --fg: var(--ink);
-  --fg-2: var(--ash);
-  --graphite: var(--ash);
+  --fg-2: var(--graphite);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -129,8 +124,8 @@ a {
 }
 
 ::selection {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--neon);
+  color: var(--ink);
 }
 
 /* lenis */
@@ -213,33 +208,34 @@ html.lenis body {
   font-variant-numeric: tabular-nums;
 }
 
-/* worn print: type and charcoal surfaces carry the specks of an old impression */
-.worn {
-  -webkit-mask-image: var(--tex-ink);
-  mask-image: var(--tex-ink);
-  -webkit-mask-size: 320px 320px;
-  mask-size: 320px 320px;
+/* the night ground: a fixed layer the featured section fades in */
+.night-ground {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--night);
+  opacity: 0;
+  pointer-events: none;
 }
-.grain {
-  position: relative;
-  isolation: isolate;
-}
-.grain::after {
+.night-ground::after {
+  /* the grain of the banner photograph, held still */
   content: '';
   position: absolute;
   inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background-image: var(--tex-grain);
-  background-size: 320px 320px;
-  opacity: 0.5;
-  mix-blend-mode: screen;
-  border-radius: inherit;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
 main {
   position: relative;
   z-index: 1;
+}
+
+/* sections painted on the night ground */
+.is-night {
+  --fg: var(--paper);
+  --fg-2: var(--haze);
+  color: var(--fg);
 }
 
 /* ------------------------------------------------------------------
