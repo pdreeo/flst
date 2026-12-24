@@ -1,0 +1,17 @@
+.stage {
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.mark {
+  /* limitado pela largura e pela altura, para nunca cortar */
+  font-size: min(42vw, 100svh);
+  line-height: 1;
+  white-space: nowrap;
+  /* compensa a métrica da fonte: centro óptico no meio da tela */
+  transform: translateY(-0.02em);
+}
